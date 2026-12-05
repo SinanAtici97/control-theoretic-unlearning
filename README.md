@@ -5,7 +5,8 @@ Code, data lists and analysis plan accompanying the article
 > Sinan Atıcı and Gurkan Tuna. *Control-Theoretic Machine Unlearning for Aerial Vehicle Classification:
 > Signed Actuation and Constraint Semantics for Target-Specified Forgetting.* (under review)
 
-Repository: <https://github.com/SinanAtici97/control-theoretic-unlearning>
+Repository: <https://github.com/SinanAtici97/control-theoretic-unlearning>  
+Archived version (v1.0.0): [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24869971.svg)](https://doi.org/10.5281/zenodo.24869971)
 
 **Summary.** The article treats unlearning as a feedback-control problem: the forget accuracy is driven to a
 user-specified target while a lower bound on the retain accuracy is kept. It shows that the structure of the

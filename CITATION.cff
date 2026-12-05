@@ -11,6 +11,7 @@ version: 1.0.0
 date-released: 2026-12-05
 license: MIT
 repository-code: "https://github.com/SinanAtici97/control-theoretic-unlearning"
+doi: "10.5281/zenodo.24869970"
 preferred-citation:
   type: article
   title: "Control-Theoretic Machine Unlearning for Aerial Vehicle Classification: Signed Actuation and Constraint Semantics for Target-Specified Forgetting"
