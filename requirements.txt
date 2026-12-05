@@ -1,0 +1,26 @@
+# Third-party packages imported by the code in this repository (found with an AST scan;
+# versions are those of the environment in which the experiments were run, Python 3.11).
+#
+# torch / torchvision: install the build that matches your CUDA version from https://pytorch.org
+# (the experiments used the CUDA 12.1 builds); see the README. The pins below omit the CUDA tag.
+torch==2.5.1
+torchvision==0.20.1
+numpy==1.26.4
+pandas==2.1.4
+scipy==1.15.2
+scikit-learn==1.6.1
+matplotlib==3.10.1
+pillow==11.2.1
+tqdm==4.70.0
+
+# Needed by pandas.DataFrame.to_markdown(), which the analysis scripts use to write the .md tables.
+tabulate==0.10.0
+
+# Optional.
+# psutil is used by run_revision.py (--claim job queue) to detect whether a claim is held by a live
+# process; without it the code falls back to OS calls.
+psutil==7.0.0
+# imagehash is optional for rev_r2_neardup.py (perceptual hashes); without it an equivalent
+# PIL + numpy + scipy implementation is used. It was NOT installed when the experiments were run,
+# so its version is not pinned.
+# imagehash

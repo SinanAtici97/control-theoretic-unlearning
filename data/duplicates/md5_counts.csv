@@ -1,0 +1,7 @@
+kind,split_a,split_b,n_pairs,n_b_imgs_with_dup,n_a_imgs_with_dup,pairs_same_label,pairs_label_conflict
+between,train,test,80,77,80,80.0,0
+between,train,val,112,110,110,112.0,0
+between,val,test,21,21,21,21.0,0
+within,train,train,202,386,190,,0
+within,val,val,8,16,8,,0
+within,test,test,13,26,13,,0

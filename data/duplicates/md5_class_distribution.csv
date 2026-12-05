@@ -1,0 +1,5 @@
+set,airplane,drone,helicopter,total
+test imgs with md5 dup in train,11,48,18,77
+val imgs with md5 dup in train,18,59,33,110
+train imgs duplicated in val,18,60,32,110
+test imgs with md5 dup in val,2,13,6,21

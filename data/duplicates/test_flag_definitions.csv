@@ -1,0 +1,8 @@
+definition,n_test,n_flagged,frac_flagged,flagged_drone,flagged_other,n_clean,clean_drone,clean_other,note
+A_phash<=4_or_cos>=0.98,3048,2724,0.8937007874015748,1044,1680,324,162,162,uninformative (about 89% of the test set is flagged)
+B_phash<=8_or_cos>=0.95,3048,3005,0.9858923884514436,1172,1833,43,34,9,
+C_phash==0_or_cos>=0.99,3048,1084,0.3556430446194226,296,788,1964,910,1054,
+D_phash<=4_and_cos>=0.98,3048,675,0.22145669291338582,121,554,2373,1085,1288,
+E_phash==0_and_cos>=0.98,3048,408,0.13385826771653545,88,320,2640,1118,1522,
+F_md5_dup_in_train,3048,77,0.02526246719160105,48,29,2971,1158,1813,
+G_F_or_dhash==0_and_cos>=0.99,3048,166,0.05446194225721785,64,102,2882,1142,1740,
