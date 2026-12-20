@@ -8,7 +8,7 @@ Date: 2026-12-04 (night). Purpose: option B of the internal status analysis. Thi
 - The main method (signed_p_c: K_P=3, LR scale 2, constraint-semantic retain, Fisher mask, layer targeting) is **not changed**.
 - Existing result groups (main, r2, ...) are not deleted or overwritten. New runs are written to the `r3*` groups.
 - All new runs are made in **a single environment**: the augmentation stream is fully determined by the seed (fix of the worker RNG reseeding), and every run uses a fresh context. Comparisons are made only among runs within r3.
-- Evaluation seeds are **52-61** (not used in any selection). Pilot selections use seeds **42-43**, the subset scenario and the Balanced target. Fidelity runs use seeds **42-46** (retrain models exist only for these seeds).
+- Evaluation seeds are **52-61** (not used in any selection). Pilot selections use seeds **42-43**, the subset scenario and the Balanced target. Fidelity runs use seeds **42-46** (retrain models exist only for these seeds). *(Note added in the third revision: the fidelity analysis was later repeated on seeds 52-61 with new retrained references; see `docs/analysis_plan_round3.md`.)*
 - The selection rule is the same for everyone: min(ss_abs + ss_std + 0.5·undershoot + not_reached_fraction).
 
 ## 2. Methods (r3)

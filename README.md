@@ -3,10 +3,10 @@
 Code, data lists and analysis plan accompanying the article
 
 > Sinan Atıcı and Gurkan Tuna. *Control-Theoretic Machine Unlearning for Aerial Vehicle Classification:
-> Signed Actuation and Constraint Semantics for Target-Specified Forgetting.* (under review)
+> Signed Actuation and Constraint Semantics for Target-Specified Class Suppression.* (under review)
 
 Repository: <https://github.com/SinanAtici97/control-theoretic-unlearning>  
-Archived version (v1.0.0): [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24869971.svg)](https://doi.org/10.5281/zenodo.24869971)
+Archived on Zenodo (concept DOI, resolves to the latest version; v1.0.0: second revision, v1.1.0: third revision): [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24869970.svg)](https://doi.org/10.5281/zenodo.24869970)
 
 **Summary.** The article treats unlearning as a feedback-control problem: the forget accuracy is driven to a
 user-specified target while a lower bound on the retain accuracy is kept. It shows that the structure of the
@@ -38,8 +38,12 @@ data splits.
 | `rev_r2_analysis.py`, `rev_r2_neardup.py` | Supplementary analyses; near-duplicate screening. |
 | `rev_r3_analysis.py`, `rev_r3_util.py` | Analyses of the independent-seed evaluation, pre-specified decision rules, duplicate checks, figures. |
 | `rev_diag.py` | Diagnostics of the original model (writes `diag.txt`). |
+| `rev_r4fid.py` | Third revision: replication of the fidelity analysis on seeds 52-61 (retrained references, target sweep, always-retain runs, analysis). |
+| `rev_dupcheck.py` | Third revision: effect of the train-validation duplicates on checkpoint selection (original model and retrained references). |
 | `data/` | File lists of the splits, per-seed forget/retain partitions, duplicate lists (see `data/README.md`). |
 | `docs/analysis_plan.md` | Analysis plan of the second revision, written before the evaluation runs, with a change log. |
+| `docs/analysis_plan_round3.md` | Analysis plan of the third revision (fidelity replication on seeds 52-61), written before the runs, with a change log. |
+| `results/round3/` | Result summaries of the third-revision analyses (see `results/round3/README.md`). |
 
 ## Installation
 
@@ -228,9 +232,29 @@ numbers. Tables of a section that are not listed are produced by the scripts nam
 | Fidelity of the r3 methods | `rev_r3_analysis.py fid` | `rev_results/r3/fid/` |
 | Tracking and momentum-reset figures (Sec. 4.9) | `rev_r3_analysis.py figs` | `rev_results/r3/figs/` (`fig_r3_tracking`, `fig_r3_tracking_all`, `fig_r3_momentum`) |
 | Duplicate and near-duplicate analysis (Sec. 4.10) | `rev_r2_neardup.py`, `rev_r3_analysis.py e7`, `e7b` | `rev_results/r2/neardup/`, `rev_results/r3/e7/` |
+| Fidelity replication on seeds 52-61 (Sec. 4.6, third revision) | `rev_r4fid.py setup`, `run`, `eval`, `analyze` (see below) | `rev_results/r4fid/` (`fid.md`, `fid_deviation_overall.csv`, ...); released summaries in `results/round3/` |
+| Duplicates and checkpoint selection (Sec. 4.10, third revision) | `rev_dupcheck.py` | `rev_results/r4dup/` (`dupcheck.json`, `dupcheck.md`) |
 
 The lists in `data/duplicates/` are the inputs and results of the duplicate analysis in Section 4.10.
 Figures 1-2 (data and training curves of the original model) are not produced by these scripts.
+
+### Third-revision analyses
+
+The fidelity replication on seeds 52-61 follows [`docs/analysis_plan_round3.md`](docs/analysis_plan_round3.md). It reads the
+class-level models of the `r3` phase and writes everything to `rev_results/r4fid/` (existing results are not overwritten):
+
+```bash
+python rev_r4fid.py setup       # copies of splits, tuning files and feature cache
+python rev_r4fid.py run         # retrained references 52-61, always-retain runs, target sweep (resumable)
+python rev_r4fid.py eval        # fid_raw.csv
+python rev_r4fid.py analyze     # deviations from the sweep curve, decision rule, fid.md
+python rev_r4fid.py sanity      # same analysis code on seeds 42-46, compared with rev_results/r3/fid/
+python rev_dupcheck.py          # duplicates and checkpoint selection -> rev_results/r4dup/
+```
+
+The retrained reference of seed 57 collapsed numerically in the first run and was retrained once (change log of the plan);
+the amended primary analysis used `R4FID_OUT=rev_results/r4fid/amend_s57` and `R4FID_RUNSEEDS=57`. Set
+`PYTHONIOENCODING=utf-8` on Windows, because some console messages contain non-ASCII characters.
 
 ## Computation time and hardware
 
@@ -264,6 +288,8 @@ until python r3_launch.py --phase r3 --claim; rc=$?; [ $rc -ne 3 ]; do :; done
 
 The rules for the evaluation runs, including the change log, are in
 [`docs/analysis_plan.md`](docs/analysis_plan.md). The plan was written before the evaluation runs.
+The plan of the third-revision fidelity replication, with its change log, is in
+[`docs/analysis_plan_round3.md`](docs/analysis_plan_round3.md); it was also written before the runs.
 
 ## Citation and license
 

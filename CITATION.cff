@@ -1,20 +1,20 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the accompanying article."
-title: "Control-Theoretic Machine Unlearning for Aerial Vehicle Classification: Signed Actuation and Constraint Semantics for Target-Specified Forgetting"
+title: "Control-Theoretic Machine Unlearning for Aerial Vehicle Classification: Signed Actuation and Constraint Semantics for Target-Specified Class Suppression"
 type: software
 authors:
   - family-names: "Atıcı"
     given-names: "Sinan"
   - family-names: "Tuna"
     given-names: "Gurkan"
-version: 1.0.0
-date-released: 2026-12-05
+version: 1.1.0
+date-released: 2026-12-12
 license: MIT
 repository-code: "https://github.com/SinanAtici97/control-theoretic-unlearning"
 doi: "10.5281/zenodo.24869970"
 preferred-citation:
   type: article
-  title: "Control-Theoretic Machine Unlearning for Aerial Vehicle Classification: Signed Actuation and Constraint Semantics for Target-Specified Forgetting"
+  title: "Control-Theoretic Machine Unlearning for Aerial Vehicle Classification: Signed Actuation and Constraint Semantics for Target-Specified Class Suppression"
   authors:
     - family-names: "Atıcı"
       given-names: "Sinan"
